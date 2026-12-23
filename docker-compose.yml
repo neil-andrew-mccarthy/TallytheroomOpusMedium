@@ -1,0 +1,49 @@
+# Local development only. These passwords are not used anywhere else.
+#   docker compose up -d                        database and test mailbox
+#   docker compose --profile app up -d --build  the whole app, as it runs when hosted
+name: tallytheroom
+
+x-database: &database
+  ConnectionStrings__Default: Host=db;Port=5432;Database=tallytheroom;Username=tally;Password=tally_local_only
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tally
+      POSTGRES_PASSWORD: tally_local_only
+      POSTGRES_DB: tallytheroom
+    ports: ["127.0.0.1:5440:5432"]
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tally -d tallytheroom"]
+      interval: 3s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+
+  web:
+    profiles: [app]
+    build: { context: ., target: web }
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      <<: *database
+      ASPNETCORE_ENVIRONMENT: Local
+      App__BaseUrl: http://localhost:8080
+      Database__MigrateOnStartup: "true"
+
+  worker:
+    profiles: [app]
+    build: { context: ., target: worker }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      <<: *database
+      Smtp__Host: mail
+      Smtp__Port: "1025"
+      Smtp__RequireTls: "false"
+
+volumes:
+  db-data:

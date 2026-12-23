@@ -1,0 +1,46 @@
+/* Every colour in the app is defined here. Use these tokens, never raw hex values. */
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --color-*: initial;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --radius-card: 8px;
+
+  --color-white: #ffffff;
+
+  /* Decoration only: too light for text or for white labels. */
+  --color-brand-green: #10b981;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-indigo: #6366f1;
+
+  /* Darker versions that meet WCAG AA with white, for buttons, links and focus rings. */
+  --color-brand-green-strong: #047857;
+  --color-brand-cyan-strong: #0e7490;
+  --color-brand-indigo-strong: #4f46e5;
+
+  /* Small badges, chart emphasis and notification dots only. Never warmth. */
+  --color-accent-orange: #f97316;
+  --color-accent-pink: #ec4899;
+
+  --color-text: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-bg-subtle: #f8fafc;
+  --color-border: #e5e7eb;
+
+  --color-hot: #dc2626;
+  --color-hot-bg: #fee2e2;
+  --color-warm: #b45309;
+  --color-warm-bg: #fef3c7;
+  --color-cold: #475569;
+  --color-cold-bg: #f1f5f9;
+
+  --background-image-brand: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+  --background-image-brand-strong: linear-gradient(135deg, #047857 0%, #0e7490 50%, #4f46e5 100%);
+}
+
+@layer base {
+  body { @apply bg-white font-sans text-text antialiased; }
+  :focus-visible { outline: 2px solid var(--color-brand-cyan-strong); outline-offset: 2px; }
+  button:not(:disabled) { cursor: pointer; }
+}

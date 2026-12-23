@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TallyTheRoom.Api/TallyTheRoom.Api.csproj" />
+    <Project Path="src/TallyTheRoom.Core/TallyTheRoom.Core.csproj" />
+    <Project Path="src/TallyTheRoom.Worker/TallyTheRoom.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TallyTheRoom.Tests/TallyTheRoom.Tests.csproj" />
+  </Folder>
+</Solution>
